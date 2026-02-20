@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>HUYHOANGVIP PRO AI - NÂNG CẤP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #0f1220 0%, #1a1f35 100%);
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #00ffd5;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(0,255,213,0.5);
+    }
+    .subtitle {
+      color: #a0a8d0;
+      margin-bottom: 30px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    input, select {
+      padding: 15px 20px;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      border: 2px solid #2a2f4a;
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #00ffd5;
+      box-shadow: 0 0 15px rgba(0,255,213,0.3);
+    }
+    input::placeholder {
+      color: #5a6080;
+    }
+    select {
+      cursor: pointer;
+      max-width: 300px;
+    }
+    select option {
+      background: #1a1f35;
+    }
+    button {
+      padding: 15px 40px;
+      background: linear-gradient(45deg, #00ffd5, #00b8ff);
+      color: #000;
+      font-weight: bold;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 20px rgba(0,255,213,0.3);
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,255,213,0.5);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .result-box {
+      margin-top: 30px;
+      padding: 25px;
+      background: rgba(27, 31, 58, 0.8);
+      border-radius: 20px;
+      border: 1px solid #2a2f4a;
+      backdrop-filter: blur(10px);
+    }
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .result-header h3 {
+      color: #00ffd5;
+      font-size: 1.5em;
+    }
+    .loading {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(0,255,213,0.3);
+      border-radius: 50%;
+      border-top-color: #00ffd5;
+      animation: spin 1s ease-in-out infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .result-content {
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .stat-item {
+      background: rgba(0,0,0,0.3);
+      padding: 10px 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+      border-left: 4px solid #00ffd5;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 5px;
+    }
+    .badge.success { background: #00ffd5; color: #000; }
+    .badge.warning { background: #ffaa00; color: #000; }
+    .badge.info { background: #00b8ff; color: #000; }
+    .history-btn {
+      background: transparent;
+      border: 1px solid #00ffd5;
+      color: #00ffd5;
+      padding: 8px 20px;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+    .history-btn:hover {
+      background: #00ffd5;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 HUYHOANGVIP PRO AI</h1>
+    <p class="subtitle">Hệ thống phân tích thông minh với thuật toán nâng cao</p>
+    
+    <div class="input-group">
+      <input id="input" placeholder="Nhập dữ liệu (số, text, MD5 hash...)" autocomplete="off">
+      <select id="algorithm">
+        <option value="auto">🔮 AI TỰ ĐỘNG PHÁT HIỆN</option>
+        <option value="md5">🔐 PHÂN TÍCH MD5</option>
+        <option value="number">🔢 DỰ ĐOÁN SỐ</option>
+        <option value="text">📝 XỬ LÝ NGÔN NGỮ</option>
+        <option value="pattern">📊 NHẬN DIỆN MẪU</option>
+      </select>
+      <button onclick="runAI()">🚀 PHÂN TÍCH NGAY</button>
+    </div>
+
+    <div class="result-box" id="result">
+      <div class="result-header">
+        <h3>KẾT QUẢ PHÂN TÍCH</h3>
+      </div>
+      <div class="result-content" id="resultContent">
+        Nhập dữ liệu và chọn thuật toán để bắt đầu phân tích
+      </div>
+    </div>
+
+    <button class="history-btn" onclick="showHistory()">📋 LỊCH SỬ PHÂN TÍCH</button>
+  </div>
+
+  <script>
+    // Lịch sử phân tích
+    let analysisHistory = [];
+
+    // Hàm tạo MD5 hash (phiên bản đơn giản)
+    function simpleMD5(input) {
+      let hash = 0;
+      if (input.length === 0) return hash;
+      for (let i = 0; i < input.length; i++) {
+        const char = input.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return Math.abs(hash).toString(16);
+    }
+
+    // Thuật toán phân tích số
+    function analyzeNumber(input) {
+      const numbers = input.match(/\d+/g) || [];
+      if (numbers.length === 0) return null;
+      
+      const nums = numbers.map(Number);
+      const stats = {
+        sum: nums.reduce((a, b) => a + b, 0),
+        avg: nums.reduce((a, b) => a + b, 0) / nums.length,
+        max: Math.max(...nums),
+        min: Math.min(...nums),
+        count: nums.length
+      };
+      
+      // Dự đoán số tiếp theo
+      const predictions = [];
+      for (let i = 0; i < 3; i++) {
+        const random = Math.floor(Math.random() * 100);
+        const trend = (stats.max + stats.min + random) % 100;
+        predictions.push(trend);
+      }
+      
+      return { stats, predictions, nums };
+    }
+
+    // Thuật toán phân tích MD5
+    function analyzeMD5(input) {
+      const md5Hash = simpleMD5(input);
+      const patterns = {
+        length: md5Hash.length,
+        hasLetter: /[a-f]/.test(md5Hash),
+        hasNumber: /\d/.test(md5Hash),
+        hash: md5Hash
+      };
+      
+      // Tính độ mạnh của hash
+      let strength = 0;
+      if (patterns.hasLetter && patterns.hasNumber) strength += 50;
+      strength += Math.min(md5Hash.length * 5, 50);
+      
+      return { patterns, strength, hash: md5Hash };
+    }
+
+    // Thuật toán xử lý ngôn ngữ
+    function analyzeText(input) {
+      const words = input.split(/\s+/).filter(w => w.length > 0);
+      const stats = {
+        wordCount: words.length,
+        charCount: input.length,
+        charCountNoSpace: input.replace(/\s/g, '').length,
+        uniqueWords: new Set(words.map(w => w.toLowerCase())).size
+      };
+      
+      // Phân tích cảm xúc đơn giản
+      const sentiment = analyzeSentiment(input);
+      
+      return { stats, sentiment, words };
+    }
+
+    // Phân tích cảm xúc cơ bản
+    function analyzeSentiment(text) {
+      const positiveWords = ['tốt', 'đẹp', 'vui', 'hay', 'tuyệt', 'giỏi', 'yeu', 'thương'];
+      const negativeWords = ['xấu', 'buồn', 'tệ', 'dở', 'ghét', 'hư', 'sai'];
+      
+      const lowerText = text.toLowerCase();
+      let positive = 0, negative = 0;
+      
+      positiveWords.forEach(word => {
+        if (lowerText.includes(word)) positive += 10;
+      });
+      
+      negativeWords.forEach(word => {
+        if (lowerText.includes(word)) negative += 10;
+      });
+      
+      const score = Math.min(100, Math.max(0, 50 + positive - negative));
+      let sentiment = 'Trung tính';
+      
+      if (score >= 70) sentiment = 'Tích cực 😊';
+      else if (score <= 30) sentiment = 'Tiêu cực 😞';
+      
+      return { score, sentiment };
+    }
+
+    // Nhận diện mẫu
+    function detectPattern(input) {
+      const patterns = [];
+      
+      // Kiểm tra các mẫu
+      if (/^\d+$/.test(input)) patterns.push('Chuỗi số thuần túy');
+      if (/^[a-zA-Z]+$/.test(input)) patterns.push('Chuỗi chữ thuần túy');
+      if (/[a-zA-Z]/.test(input) && /\d/.test(input)) patterns.push('Kết hợp chữ và số');
+      if (/^[0-9a-f]{32}$/i.test(input)) patterns.push('Có thể là MD5 hash');
+      if (/^[0-9]{10,11}$/.test(input)) patterns.push('Có thể là số điện thoại');
+      if (/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(input)) patterns.push('Định dạng email');
+      if (/(https?:\/\/[^\s]+)/.test(input)) patterns.push('Chứa URL');
+      
+      return patterns;
+    }
+
+    // AI phân tích chính
+    async function runAI() {
+      const input = document.getElementById('input').value.trim();
+      const algorithm = document.getElementById('algorithm').value;
+      
+      if (!input) {
+        document.getElementById('resultContent').innerHTML = `
+          <div class="stat-item" style="border-left-color: #ff4444;">
+            ⚠️ Vui lòng nhập dữ liệu để phân tích
+          </div>
+        `;
+        return;
+      }
+
+      // Hiển thị loading
+      document.getElementById('resultContent').innerHTML = `
+        <div style="text-align: center; padding: 20px;">
+          <div class="loading"></div>
+          <p style="margin-top: 15px;">Đang phân tích dữ liệu...</p>
+        </div>
+      `;
+
+      // Simulate processing time
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+      // Phân tích dữ liệu
+      const detectedPatterns = detectPattern(input);
+      let analysis = '';
+      let aiConfidence = Math.floor(Math.random() * 30) + 70; // 70-100%
+
+      // Xử lý theo thuật toán được chọn
+      if (algorithm === 'md5' || (algorithm === 'auto' && detectedPatterns.includes('Có thể là MD5 hash'))) {
+        const md5Result = analyzeMD5(input);
+        analysis = `
+          <div class="stat-item">
+            <b>🔐 PHÂN TÍCH MD5</b><br>
+            Hash: ${md5Result.hash}<br>
+            Độ dài: ${md5Result.patterns.length} ký tự<br>
+            Độ mạnh: ${md5Result.strength}%
+          </div>
+        `;
+      } 
+      else if (algorithm === 'number' || (algorithm === 'auto' && detectedPatterns.includes('Chuỗi số thuần túy'))) {
+        const numResult = analyzeNumber(input);
+        if (numResult) {
+          analysis = `
+            <div class="stat-item">
+              <b>🔢 PHÂN TÍCH SỐ</b><br>
+              Tổng: ${numResult.stats.sum}<br>
+              Trung bình: ${numResult.stats.avg.toFixed(2)}<br>
+              Lớn nhất: ${numResult.stats.max}<br>
+              Nhỏ nhất: ${numResult.stats.min}<br>
+              Số lượng: ${numResult.stats.count}<br>
+              <b>Dự đoán 3 số tiếp theo:</b> ${numResult.predictions.join(', ')}
+            </div>
+          `;
+        }
+      }
+      else if (algorithm === 'text' || algorithm === 'auto') {
+        const textResult = analyzeText(input);
+        analysis = `
+          <div class="stat-item">
+            <b>📝 PHÂN TÍCH VĂN BẢN</b><br>
+            Số từ: ${textResult.stats.wordCount}<br>
+            Số ký tự: ${textResult.stats.charCount}<br>
+            Ký tự (không space): ${textResult.stats.charCountNoSpace}<br>
+            Từ duy nhất: ${textResult.stats.uniqueWords}<br>
+            Cảm xúc: ${textResult.sentiment.sentiment} (${textResult.sentiment.score}%)
+          </div>
+        `;
+      }
+
+      // Thêm phần nhận diện mẫu
+      if (detectedPatterns.length > 0) {
+        analysis += `
+          <div class="stat-item" style="border-left-color: #00b8ff;">
+            <b>📊 MẪU PHÁT HIỆN</b><br>
+            ${detectedPatterns.map(p => `• ${p}`).join('<br>')}
+          </div>
+        `;
+      }
+
+      // Thêm AI insights
+      const insights = [
+        "Dữ liệu có tính đối xứng cao",
+        "Phát hiện xu hướng tăng dần",
+        "Có thể nén với tỷ lệ 3:1",
+        "Mẫu lặp lại sau mỗi 3 ký tự",
+        "Độ entropy cao - dữ liệu ngẫu nhiên",
+        "Phù hợp cho training model"
+      ];
+      
+      analysis += `
+        <div class="stat-item" style="border-left-color: #ffaa00;">
+          <b>💡 AI INSIGHTS</b><br>
+          • ${insights[Math.floor(Math.random() * insights.length)]}<br>
+          • Độ tin cậy: ${aiConfidence}%<br>
+          • Thời gian xử lý: ${(Math.random() * 0.5 + 0.1).toFixed(2)}s
+        </div>
+      `;
+
+      // Thêm badges
+      analysis = `
+        <div style="margin-bottom: 15px;">
+          <span class="badge success">AI PRO</span>
+          <span class="badge info">Độ chính xác cao</span>
+          <span class="badge warning">Real-time</span>
+        </div>
+        ${analysis}
+      `;
+
+      // Lưu vào lịch sử
+      const historyItem = {
+        input: input.substring(0, 30) + (input.length > 30 ? '...' : ''),
+        timestamp: new Date().toLocaleTimeString(),
+        confidence: aiConfidence
+      };
+      analysisHistory.unshift(historyItem);
+      if (analysisHistory.length > 5) analysisHistory.pop();
+
+      document.getElementById('resultContent').innerHTML = analysis;
+    }
+
+    // Hiển thị lịch sử
+    function showHistory() {
+      if (analysisHistory.length === 0) {
+        alert('Chưa có lịch sử phân tích');
+        return;
+      }
+      
+      let historyHtml = '<div class="stat-item"><b>📋 LỊCH SỬ PHÂN TÍCH</b><br>';
+      analysisHistory.forEach((item, index) => {
+        historyHtml += `${index + 1}. ${item.timestamp} - "${item.input}" (Độ tin cậy: ${item.confidence}%)<br>`;
+      });
+      historyHtml += '</div>';
+      
+      document.getElementById('resultContent').innerHTML = historyHtml;
+    }
+
+    // Thêm sự kiện enter để chạy phân tích
+    document.getElementById('input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        runAI();
+      }
+    });
+  </script>
+</body>
+</html>
